@@ -23,7 +23,7 @@ header img{width:clamp(150px,17vw,200px)}nav{display:flex;gap:26px;align-items:c
 .zap svg{flex:none;width:62px;height:62px}.zap small{display:block;font:600 16px/1.3 Barlow,Arial,sans-serif;margin-top:6px}
 .zap:hover{background:#3be37a}.zap:active{transform:translateY(6px);box-shadow:0 2px 0 #12813b}
 .tag{display:inline-block;background:var(--grad);font-weight:700;font-size:18px;padding:6px 16px;transform:skewX(-10deg)}
-.frase{background:#fff}.frase p{font:italic 800 clamp(32px,4.4vw,58px)/1.1 var(--cond);max-width:24em;margin:auto;text-align:center;text-wrap:balance}.frase strong{font-weight:inherit;color:var(--brasa)}
+.frase{background:#fff;display:grid;grid-template-columns:340px minmax(0,1fr);gap:72px;align-items:center}.frase p{font:italic 800 clamp(32px,4.4vw,58px)/1.1 var(--cond);margin:0;text-wrap:balance}.frase strong{font-weight:inherit;color:var(--brasa)}
 .duvidas{background:#f3f1ef}.duvidas h2{margin-bottom:22px}details{border-bottom:1px solid #21030333}summary{cursor:pointer;font-weight:700;font-size:20px;padding:18px 0}details p{padding-bottom:20px;max-width:62ch}
 footer{background:var(--preto);border-top:1px solid #ffffff2e;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:28px;font-size:15px}footer img{width:150px}
 @media(max-width:900px){nav{display:none}}
@@ -32,6 +32,8 @@ footer{background:var(--preto);border-top:1px solid #ffffff2e;color:#fff;display
 .natureza:before{left:0;top:480px;width:30%;height:190px;clip-path:polygon(0 0,100% 0,86% 100%,0 80%)}
 .natureza:after{right:0;top:620px;width:28%;height:210px;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
 .cab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.video{position:relative}.video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#000;border:3px solid #ec4e00}
+.video button{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;border:0;border-radius:99px;background:#fff;color:var(--tinta);font:700 18px/1 Barlow,Arial,sans-serif;padding:14px 22px;cursor:pointer}.video button:focus-visible{outline:3px solid #ff6a1f;outline-offset:3px}
 .cab .tag,.mate .tag{margin:0}
 h1{font-size:clamp(38px,4.7vw,62px);margin:22px 0 0}h1 span{display:table;background:var(--grad);font-size:1.5em;line-height:1;padding:8px 44px 12px 16px;margin:10px 0 12px -2px;clip-path:polygon(0 0,100% 0,calc(100% - 24px) 100%,0 100%)}
 .lado p{font-size:21px;margin-bottom:24px}
@@ -48,7 +50,7 @@ h1{font-size:clamp(38px,4.7vw,62px);margin:22px 0 0}h1 span{display:table;backgr
 .mate{background:linear-gradient(100deg,#8f0000,#cf3400);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
 .mate .tag{background:var(--preto)}.mate h2{font-size:clamp(34px,4.3vw,56px);margin:22px 0 18px}.mate p:not(.tag){font-size:21px;margin-bottom:14px}.mate .zap{margin-top:28px}
 .raul:after{background:linear-gradient(transparent,#0d0d0d 72%)}
-@media(max-width:900px){.fim{grid-template-columns:minmax(0,1fr);gap:28px}.fim>img{width:min(84%,340px)}.mate>.raul{order:2}.cab,.mate{grid-template-columns:minmax(0,1fr);gap:28px}.natureza:before{display:none}.natureza:after{display:none}.raul{width:min(100%,460px);margin:auto}}
+@media(max-width:900px){.fim{grid-template-columns:minmax(0,1fr);gap:28px}.fim>img{width:min(84%,340px)}.mate>.raul{order:2}.cab,.mate{grid-template-columns:minmax(0,1fr);gap:28px}.natureza:before{display:none}.natureza:after{display:none}.frase{grid-template-columns:minmax(0,1fr);gap:32px}.frase p{order:-1;text-align:center}.video{width:min(100%,330px);margin:auto}.raul{width:min(100%,460px);margin:auto}}
 @media(max-width:640px){.time{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:40px}.time .foto{aspect-ratio:.95}.time p{margin-right:0}.natureza{padding-top:26px}.lado p,.mate p:not(.tag){font-size:19px}}
 @media(max-width:560px){.fim .zap{padding:22px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -75,7 +77,7 @@ h1{font-size:clamp(38px,4.7vw,62px);margin:22px 0 0}h1 span{display:table;backgr
 <p>Professor do Ensino Médio e Pré-vestibular, com atuação em instituições de referência no Ceará.</p>
 </div></section>
 
-<section class="frase"><p>Se os professores de Fortaleza conseguem as maiores aprovações no ITA do Brasil, <strong>imagine o que podem fazer por você na Medicina da UFRN em 2027.</strong></p></section>
+<section class="frase"><div class="video"><video id="v" src="equipe.mp4" poster="equipe-video.jpg" width="720" height="1280" autoplay preload="metadata" muted loop playsinline aria-label="Vídeo da equipe de professores em Natal"></video><button type="button" id="som">Ativar som</button></div><p>Se os professores de Fortaleza conseguem as maiores aprovações no ITA do Brasil, <strong>imagine o que podem fazer por você na Medicina da UFRN em 2027.</strong></p></section>
 
 <section class="duvidas" id="duvidas"><h2>Dúvidas comuns</h2>
 <details open><summary>Quais matérias fazem parte?</summary><p>Química, Física, Biologia e Matemática.</p></details>
@@ -86,4 +88,10 @@ h1{font-size:clamp(38px,4.7vw,62px);margin:22px 0 0}h1 span{display:table;backgr
 <div><h2>Combo Natureza e Matemática</h2><p>Os quatro professores juntos na sua preparação. Toque no botão: a mensagem já vai pronta, é só enviar.</p>
 <a class="zap" target="_blank" rel="noopener" href="https://wa.me/558496747773?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Combo%20de%20Natureza%20e%20Matem%C3%A1tica%20para%20o%20ENEM%20em%202027%21"><svg aria-hidden="true"><use href="#wa"/></svg><span>Quero saber mais sobre o Combo de Natureza e Matemática para o ENEM em 2027!</span></a></div></section>
 <footer><img src="logo-sl.png" alt="Sérgio Lima Educação" width="900" height="301"><span>Natureza e Matemática. Natal, Rio Grande do Norte.</span></footer>
+<script>
+(function(){var v=document.getElementById("v"),b=document.getElementById("som");
+v.muted=true;var p=v.play();if(p)p.catch(function(){v.controls=true});
+b.onclick=function(){v.muted=!v.muted;if(!v.muted)v.currentTime=0;v.play();b.textContent=v.muted?"Ativar som":"Tirar som"};
+new IntersectionObserver(function(e){if(e[0].isIntersecting)v.play().catch(function(){});else v.pause()},{threshold:.2}).observe(v)})();
+</script>
 </body></html>
