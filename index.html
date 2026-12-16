@@ -43,11 +43,14 @@ h1{font-size:clamp(38px,4.7vw,62px);margin:22px 0 0}h1 span{display:table;backgr
 .fim{background:var(--preto);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
 .fim>img{width:min(100%,440px);margin:auto;border-radius:50%}.fim p{font-size:20px;margin:16px 0 28px;max-width:50ch}
 .fim .zap{padding:30px 28px;font-size:clamp(30px,3vw,40px);line-height:1.08}
+.bio{max-width:1080px;margin:44px auto 0;border-top:3px solid #ec4e00;padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px 48px}
+.bio h2{grid-column:1/-1;font:italic 800 clamp(30px,3vw,40px)/1.05 var(--cond);text-transform:none}.bio p{font-size:20px}
+.mate h3{margin-bottom:12px}
 .mate{background:linear-gradient(100deg,#8f0000,#cf3400);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
 .mate .tag{background:var(--preto)}.mate h2{font-size:clamp(34px,4.3vw,56px);margin:22px 0 18px}.mate p:not(.tag){font-size:21px;margin-bottom:14px}.mate .zap{margin-top:28px}
 .raul:after{background:linear-gradient(transparent,#0d0d0d 72%)}
-@media(max-width:900px){.fim{grid-template-columns:minmax(0,1fr);gap:28px}.fim>img{width:min(84%,340px)}.mate>.raul{order:2}.cab,.mate{grid-template-columns:minmax(0,1fr);gap:28px}.natureza:before{display:none}.natureza:after{top:auto;bottom:8%}.raul{width:min(100%,460px);margin:auto}}
-@media(max-width:640px){.time{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:40px}.time .foto{aspect-ratio:.95}.time p{margin-right:0}.natureza{padding-top:26px}.lado p,.mate p:not(.tag){font-size:19px}}
+@media(max-width:900px){.fim{grid-template-columns:minmax(0,1fr);gap:28px}.fim>img{width:min(84%,340px)}.mate>.raul{order:2}.cab,.mate{grid-template-columns:minmax(0,1fr);gap:28px}.natureza:before{display:none}.natureza:after{display:none}.raul{width:min(100%,460px);margin:auto}}
+@media(max-width:640px){.bio{grid-template-columns:minmax(0,1fr)}.bio p{font-size:19px}.time{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:40px}.time .foto{aspect-ratio:.95}.time p{margin-right:0}.natureza{padding-top:26px}.lado p,.mate p:not(.tag){font-size:19px}}
 @media(max-width:560px){.fim .zap{padding:22px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
@@ -60,15 +63,19 @@ h1{font-size:clamp(38px,4.7vw,62px);margin:22px 0 0}h1 span{display:table;backgr
 <div class="lado"><p>Três professores cearenses para turbinar a sua preparação para o ENEM em 2027.</p>
 </div></div>
 <ul class="time">
-<li><div class="foto"><img src="equipe-renato.webp" width="434" height="700" alt="Professor Renato Brito"><div><b>Física</b><span>Renato Brito</span></div></div><p>Professor do Colégio Ari de Sá, em Fortaleza, nas turmas de Medicina e ITA. Mais de 30 anos preparando vestibulandos.</p></li>
-<li><div class="foto"><img src="equipe-ubiratan.webp" width="434" height="700" alt="Professor Ubiratan Cunha"><div><b>Química</b><span>Ubiratan Cunha</span></div></div><p>Professor de Química do Colégio Ari de Sá, nas turmas de Medicina e ITA, e dos colégios 7 de Setembro e Antares, em Fortaleza. Mais de 30 anos preparando vestibulandos.</p></li>
-<li><div class="foto"><img src="equipe-paulo.webp" width="434" height="700" alt="Professor Paulo Mariano"><div><b>Biologia</b><span>Paulo Mariano</span></div></div><p>Ecologia, citologia, genética, evolução e corpo humano.</p></li>
-</ul></section>
+<li><div class="foto"><img src="equipe-renato.webp" width="434" height="700" alt="Professor Renato Brito"><div><b>Física</b><span>Renato Brito</span></div></div></li>
+<li><div class="foto"><img src="equipe-ubiratan.webp" width="434" height="700" alt="Professor Ubiratan Cunha"><div><b>Química</b><span>Ubiratan Cunha</span></div></div></li>
+<li><div class="foto"><img src="equipe-paulo.webp" width="434" height="700" alt="Professor Paulo Mariano"><div><b>Biologia</b><span>Paulo Mariano</span></div></div></li>
+</ul>
+<div class="bio"><h2>Professores de Física, Química e Biologia</h2>
+<p><strong>Mais de duas décadas de experiência</strong> na preparação de estudantes para o ENEM e os principais vestibulares do país.</p>
+<p>Professores da educação básica e do ensino pré-vestibular, com atuação em instituições de referência no Ceará.</p></div></section>
 
 <section class="mate" id="matematica"><div class="foto raul"><img loading="lazy" src="raul-grande.webp" width="760" height="930" alt="Professor Raul Brito"><div><b>Matemática</b><span>Raul Brito</span></div></div>
-<div><p class="tag">Com Raul Brito</p><h2>Fique top em Matemática em 2027</h2>
-<p>Professor cearense do Colégio Master e do Colégio 7 de Setembro, em Fortaleza, do Colégio Monte, em Natal, e do Colégio X, em Parnaíba (PI).</p>
-<p>Mais de 20 anos de experiência em Matemática, preparando vestibulandos e alunos para Medicina.</p>
+<div><p class="tag">Matemática</p><h2>Fique top em Matemática em 2027</h2>
+<h3>Raul Brito, professor de Matemática</h3>
+<p><strong>Mais de duas décadas de experiência</strong> na preparação de estudantes para o ENEM e os principais vestibulares do país.</p>
+<p>Professor da educação básica e do ensino pré-vestibular, com atuação em instituições de referência no Ceará.</p>
 </div></section>
 
 <section class="duvidas" id="duvidas"><h2>Dúvidas comuns</h2>
