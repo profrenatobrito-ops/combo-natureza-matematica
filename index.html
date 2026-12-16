@@ -89,9 +89,14 @@ h1{font-size:clamp(38px,4.7vw,62px);margin:22px 0 0}h1 span{display:table;backgr
 <a class="zap" target="_blank" rel="noopener" href="https://wa.me/558496747773?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Combo%20de%20Natureza%20e%20Matem%C3%A1tica%20para%20o%20ENEM%20em%202027%21"><svg aria-hidden="true"><use href="#wa"/></svg><span>Quero saber mais sobre o Combo de Natureza e Matemática para o ENEM em 2027!</span></a></div></section>
 <footer><img src="logo-sl.png" alt="Sérgio Lima Educação" width="900" height="301"><span>Natureza e Matemática. Natal, Rio Grande do Norte.</span></footer>
 <script>
-(function(){var v=document.getElementById("v"),b=document.getElementById("som");
-v.muted=true;var p=v.play();if(p)p.catch(function(){v.controls=true});
-b.onclick=function(){v.muted=!v.muted;if(!v.muted)v.currentTime=0;v.play();b.textContent=v.muted?"Ativar som":"Tirar som"};
-new IntersectionObserver(function(e){if(e[0].isIntersecting)v.play().catch(function(){});else v.pause()},{threshold:.2}).observe(v)})();
+(function(){var v=document.getElementById("v"),b=document.getElementById("som"),visivel=false,quer=true;
+function rotulo(){b.textContent=v.muted?"Ativar som":"Tirar som"}
+function mudo(){v.muted=true;rotulo();return v.play().catch(function(){v.controls=true})}
+function tocar(){if(!visivel)return;if(!quer)return mudo();
+var estava=v.muted;v.muted=false;var p=v.play();
+p.then(function(){if(estava&&!v.muted&&!v.dataset.ouviu){v.dataset.ouviu=1;v.currentTime=0}rotulo()}).catch(mudo)}
+b.onclick=function(e){e.stopPropagation();quer=v.muted;tocar()};
+["click","touchend","keydown"].forEach(function(t){document.addEventListener(t,function(e){if(e.target!==b&&quer&&v.muted)tocar()})});
+new IntersectionObserver(function(e){visivel=e[0].isIntersecting;if(visivel)tocar();else v.pause()},{threshold:.35}).observe(v)})();
 </script>
 </body></html>
